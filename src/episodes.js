@@ -23,7 +23,7 @@ export function getSestieri(episodes) {
 
 /** Etichetta da mostrare per un episodio: "EP. 007" oppure "Speciale". */
 export function episodeBadgeLabel(episode) {
-  return episode.isSpecial ? 'Extra' : `EP. ${String(episode.episodeNumber).padStart(3, '0')}`;
+  return episode.isSpecial ? 'EP. Extra' : `EP. ${String(episode.episodeNumber).padStart(3, '0')}`;
 }
 
 /**
