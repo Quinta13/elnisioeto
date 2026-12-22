@@ -6,12 +6,12 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const CSV_PATH = path.join(__dirname, '..', 'data', 'episodes.csv');
+const CSV_PATH = path.join(__dirname, '..', 'data', 'episodes', 'it.csv');
 const SESTIERI_PATH = path.join(__dirname, '..', 'data', 'sestieri_venezia.geojson');
 const OUT_DIR = path.join(__dirname, '..', 'public', 'data');
 const OUT_PATH = path.join(OUT_DIR, 'episodes.json');
 
-const KINDS_CSV_PATH = path.join(__dirname, '..', 'data', 'kinds.csv');
+const KINDS_CSV_PATH = path.join(__dirname, '..', 'data', 'kinds', 'it.csv');
 const KINDS_OUT_PATH = path.join(OUT_DIR, 'kinds.json');
 const KINDS_REQUIRED_FIELDS = ['id', 'name', 'description', 'image', 'link'];
 
@@ -184,6 +184,23 @@ function toKind(headers, rawRow, lineNumber) {
   };
 }
 
+function writeTranslations(file, items, fields, name) {
+  const [headers, ...rows] = parseCsv(readFileSync(file, 'utf8'));
+  const translations = new Map(rows.map(row => [row[0].trim(), Object.fromEntries(headers.map((h, i) => [h.trim(), (row[i] || '').trim()]))]));
+  const translated = items.map(item => {
+    const row = translations.get(String(item.id)) || {};
+    const result = { ...item };
+    for (const [csvField, property] of fields) {
+      if (row[csvField]) {
+        result[`original${property[0].toUpperCase()}${property.slice(1)}`] = item[property];
+        result[property] = row[csvField];
+      }
+    }
+    return result;
+  });
+  writeFileSync(path.join(OUT_DIR, `${name}.en.json`), JSON.stringify(translated, null, 2) + '\n');
+}
+
 function convertKinds() {
   const csv = readFileSync(KINDS_CSV_PATH, 'utf-8');
   const rows = parseCsv(csv);
@@ -201,6 +218,7 @@ function convertKinds() {
 
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(KINDS_OUT_PATH, JSON.stringify(kinds, null, 2) + '\n');
+  writeTranslations(path.join(__dirname, '..', 'data', 'kinds', 'en.csv'), kinds, [['description', 'description']], 'kinds');
 
   console.log(`✅ Generate ${kinds.length} tipologie in public/data/kinds.json`);
 }
@@ -227,6 +245,7 @@ function main() {
 
   mkdirSync(OUT_DIR, { recursive: true });
   writeFileSync(OUT_PATH, JSON.stringify(episodes, null, 2) + '\n');
+  writeTranslations(path.join(__dirname, '..', 'data', 'episodes', 'en.csv'), episodes, [['episode_title', 'episodeTitle'], ['description', 'description']], 'episodes');
 
   console.log(`✅ Generati ${episodes.length} episodi in public/data/episodes.json`);
 

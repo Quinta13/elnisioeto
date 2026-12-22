@@ -1,4 +1,4 @@
-// Caricamento dei dati degli episodi (generati da data/episodes.csv).
+// Caricamento dei dati degli episodi (generati da data/episodes/it.csv).
 
 const DATA_URL = `${import.meta.env.BASE_URL}data/episodes.json`;
 
@@ -6,8 +6,8 @@ const DATA_URL = `${import.meta.env.BASE_URL}data/episodes.json`;
  * Scarica e valida gli episodi. Ritorna sempre un array (eventualmente vuoto).
  * Chi chiama può distinguere l'errore di rete controllando `ok`.
  */
-export async function loadEpisodes() {
-  const res = await fetch(DATA_URL);
+export async function loadEpisodes(lang = 'it') {
+  const res = await fetch(lang === 'en' ? DATA_URL.replace('.json', '.en.json') : DATA_URL);
   if (!res.ok) throw new Error(`Impossibile caricare ${DATA_URL} (status ${res.status})`);
   const episodes = await res.json();
   if (!Array.isArray(episodes)) throw new Error('Formato dati inatteso: episodes.json non è un array');

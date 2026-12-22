@@ -10,7 +10,8 @@
     "dev": "vite",
     "prebuild": "npm run data",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "postbuild": "node scripts/static-pages.js"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

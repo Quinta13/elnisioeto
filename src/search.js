@@ -1,5 +1,6 @@
 // Ricerca client-side: filtra su nisioleto_name, episode_title, description.
 import { episodeBadgeLabel } from './episodes.js';
+import { t } from './i18n.js';
 
 export function createSearch({ onSelect }) {
   const input = document.getElementById('search-input');
@@ -30,10 +31,10 @@ export function createSearch({ onSelect }) {
     const results = episodes.filter((e) => matches(e, q));
 
     if (results.length === 0) {
-      resultsBox.innerHTML = `<p class="search-empty">Nessun nisioeto trovato</p>`;
+      resultsBox.innerHTML = `<p class="search-empty">${t('noResults')}</p>`;
     } else {
       resultsBox.innerHTML = `
-        <p class="search-count">${results.length} risultat${results.length === 1 ? 'o' : 'i'}</p>
+        <p class="search-count">${results.length} ${t(results.length === 1 ? 'resultOne' : 'resultMany')}</p>
         <ul class="search-list" role="listbox">
           ${results
             .map(

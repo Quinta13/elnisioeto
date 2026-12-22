@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>elnisioeto</title>
+    <title>El Nisioeto — La toponomastica di Venezia</title>
     <meta
       name="description"
       content="Scopri Venezia attraverso i suoi nisioeti: una mappa interattiva delle storie e dei nomi raccontati da @elnisioeto."
@@ -17,7 +17,8 @@
       property="og:description"
       content="Scopri Venezia attraverso i suoi nisioeti: una mappa interattiva delle storie e dei nomi raccontati da @elnisioeto."
     />
-    <meta property="og:image" content="og-image.png" />
+    <meta property="og:image" content="https://www.elnisioeto.it/og-image.png" />
+    <meta property="og:url" content="https://www.elnisioeto.it/" />
     <meta property="og:locale" content="it_IT" />
     <meta name="twitter:card" content="summary_large_image" />
 
@@ -31,44 +32,43 @@
   </head>
   <body>
     <div id="app">
+      <details class="language-picker" id="language-picker">
+        <summary aria-label="Lingua / Language"><img id="language-flag" alt="" width="30" height="20" /></summary>
+        <div class="language-options" aria-label="Lingua / Language">
+          <button type="button" data-language="it" aria-label="Italiano"><img alt="" width="30" height="20" /></button>
+          <button type="button" data-language="en" aria-label="English"><img alt="" width="30" height="20" /></button>
+        </div>
+      </details>
       <!-- ============ LANDING ============ -->
       <section id="view-landing" class="view view-landing" aria-label="Presentazione del progetto">
         <div class="landing-texture" aria-hidden="true"></div>
         <div class="landing-content">
           <img class="landing-logo" src="/images/logo.png" alt="El Nisioeto" width="360" height="103" />
-          <p class="landing-payoff">La toponomastica veneziana come non l'avete mai vista</p>
+          <h1 class="landing-payoff" data-i18n="payoff">La toponomastica veneziana come non l'avete mai vista</h1>
           <p class="landing-desc">
-            A Venezia, ogni nome racconta una storia. <br><br>
+            <span data-i18n-html="intro"><strong>A Venezia, ogni nome racconta una storia.</strong></span> <br><br>
             
-            Una calle, un ponte, una corte o un sotoportego custodiscono tracce di persone, mestieri, eventi e abitudini che hanno segnato la città. <br><br>
+            <span data-i18n-html="intro2">Una <strong>calle</strong>, un <strong>ponte</strong>, una <strong>corte</strong> o un <strong>sotoportego</strong> custodiscono tracce di persone, mestieri, eventi e abitudini che hanno segnato la città.</span> <br><br>
 
-            I nizioleti ci permettono di leggere Venezia in modo unico: semplici scritte sui muri diventano storie che ci invitano a riscoprire Venezia e la sua storia con occhi diversi.
+            <span data-i18n-html="intro3">I <strong>nizioleti</strong> ci permettono di leggere Venezia in modo unico: semplici scritte sui muri diventano storie che ci invitano a riscoprire Venezia e la sua storia con occhi diversi.</span>
           </p>
           <p class="landing-count" id="landing-count" aria-live="polite">
-            <span class="landing-count-number">—</span> nisioeti raccontati
+            <span class="landing-count-number">—</span> <span data-i18n="count">nisioeti raccontati</span>
           </p>
+          <nav class="social-links" id="social-links" aria-label="Canali social"></nav>
           <div class="landing-actions">
             <div class="landing-action-group landing-primary-actions">
-              <button class="btn btn-primary" id="btn-explore" type="button">Esplora la mappa</button>
-              <button class="btn btn-secondary" id="btn-kinds" type="button">Tipologie</button>
+              <button class="btn btn-primary" id="btn-explore" type="button" data-i18n="explore">Esplora la mappa</button>
+              <button class="btn btn-secondary" id="btn-kinds" type="button" data-i18n="kinds">Tipologie</button>
             </div>
             <div class="landing-action-group landing-resource-actions">
-              <a
-                class="btn btn-secondary"
-                href="https://www.instagram.com/elnisioeto/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#icon-instagram" /></svg>
-                Seguici su Instagram
-              </a>
               <a
                 class="btn btn-secondary"
                 href="/data/elnisioeto_font_regular.otf"
                 download="elnisioeto_font_regular.otf"
               >
                 <svg class="font-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#icon-font" /></svg>
-                Scarica il nostro font
+                <span data-i18n="font">Scarica il nostro font</span>
               </a>
             </div>
           </div>
@@ -106,20 +106,11 @@
               </label>
 
               <span class="episode-counter" id="map-counter" aria-live="polite">
-                <span class="episode-counter-number">—</span> nisioeti raccontati
+                <span class="episode-counter-number">—</span> <span data-i18n="count">nisioeti raccontati</span>
               </span>
 
               <div class="map-header-side">
                 <h1 class="nisioeto-sign map-title">Episodi</h1>
-                <a
-                  class="btn-icon btn-ig-header"
-                  href="https://www.instagram.com/elnisioeto/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Apri il profilo Instagram @elnisioeto"
-                >
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#icon-instagram" /></svg>
-                </a>
               </div>
             </div>
           </div>
@@ -128,8 +119,8 @@
         <div id="map" class="map-canvas" role="application" aria-label="Mappa di Venezia con gli episodi"></div>
 
         <div class="map-legend" id="map-legend" aria-hidden="true">
-          <span class="map-legend-item"><span class="legend-dot legend-dot-single"></span>episodio</span>
-          <span class="map-legend-item"><span class="legend-dot legend-dot-cluster">N</span>più episodi vicini</span>
+          <span class="map-legend-item"><span class="legend-dot legend-dot-single"></span><span data-i18n="episode">episodio</span></span>
+          <span class="map-legend-item"><span class="legend-dot legend-dot-cluster">N</span><span data-i18n="clusters">più episodi vicini</span></span>
         </div>
 
         <div id="map-error" class="map-error" hidden role="alert">
@@ -164,15 +155,6 @@
 
               <div class="map-header-side">
                 <h1 class="nisioeto-sign kinds-title">Tipologie</h1>
-                <a
-                  class="btn-icon btn-ig-header"
-                  href="https://www.instagram.com/elnisioeto/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Apri il profilo Instagram @elnisioeto"
-                >
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#icon-instagram" /></svg>
-                </a>
               </div>
             </div>
           </div>
@@ -232,6 +214,9 @@
           d="M12 2c2.7 0 3.06.01 4.12.06 1.06.05 1.79.22 2.43.47.66.26 1.22.6 1.77 1.15.55.55.89 1.11 1.15 1.77.25.64.42 1.37.47 2.43.05 1.06.06 1.42.06 4.12s-.01 3.06-.06 4.12c-.05 1.06-.22 1.79-.47 2.43a4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.15c-.64.25-1.37.42-2.43.47-1.06.05-1.42.06-4.12.06s-3.06-.01-4.12-.06c-1.06-.05-1.79-.22-2.43-.47a4.9 4.9 0 0 1-1.77-1.15 4.9 4.9 0 0 1-1.15-1.77c-.25-.64-.42-1.37-.47-2.43C2.01 15.06 2 14.7 2 12s.01-3.06.06-4.12c.05-1.06.22-1.79.47-2.43.26-.66.6-1.22 1.15-1.77A4.9 4.9 0 0 1 5.45 2.53c.64-.25 1.37-.42 2.43-.47C8.94 2.01 9.3 2 12 2zm0 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.2-8.4a1.17 1.17 0 1 0 0-2.34 1.17 1.17 0 0 0 0 2.34z"
         />
       </symbol>
+      <symbol id="icon-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M24 12a12 12 0 1 0-13.875 11.854v-8.385H7.078V12h3.047V9.356c0-3.007 1.792-4.669 4.533-4.669 1.313 0 2.686.235 2.686.235v2.953h-1.513c-1.49 0-1.956.925-1.956 1.874V12h3.328l-.532 3.469h-2.796v8.385A12.002 12.002 0 0 0 24 12z"/></symbol>
+      <symbol id="icon-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12z"/></symbol>
+      <symbol id="icon-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 1c.3 2.3 1.6 3.7 3.9 3.9v3.2a7.5 7.5 0 0 1-3.9-1.1v7.5c0 4-2.2 6.5-6 6.5a6.1 6.1 0 0 1-1-12.1v3.3c-1.7.3-2.6 1.2-2.6 2.6 0 1.5 1 2.5 2.5 2.5 1.8 0 2.7-1.1 2.7-3.3V1z"/></symbol>
       <symbol id="icon-back" viewBox="0 0 24 24">
         <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6" />
       </symbol>

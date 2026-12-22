@@ -2,6 +2,7 @@
 // Stessa markup, è il CSS a decidere la posizione in base al viewport.
 import { episodeBadgeLabel } from '../episodes.js';
 import { matchKindsInName } from '../kinds.js';
+import { lang, t } from '../i18n.js';
 
 export function createEpisodePanel({ onClose, onNavigate, onOpenKind }) {
   const panel = document.getElementById('episode-panel');
@@ -10,6 +11,7 @@ export function createEpisodePanel({ onClose, onNavigate, onOpenKind }) {
   const closeBtn = document.getElementById('panel-close');
 
   let isOpen = false;
+  let closeTimer;
   let lastFocused = null;
   let currentGroup = [];
   let currentIndex = 0;
@@ -24,10 +26,10 @@ export function createEpisodePanel({ onClose, onNavigate, onOpenKind }) {
       ${
         hasSiblings
           ? `
-        <div class="panel-nav" role="group" aria-label="Altri episodi in questo luogo">
-          <button type="button" class="btn-icon panel-nav-btn" data-nav="-1" aria-label="Episodio precedente in questo luogo">‹</button>
-          <span class="panel-nav-indicator">${currentIndex + 1} di ${currentGroup.length} in questo luogo</span>
-          <button type="button" class="btn-icon panel-nav-btn" data-nav="1" aria-label="Episodio successivo in questo luogo">›</button>
+        <div class="panel-nav" role="group" aria-label="${t('otherEpisodes')}">
+          <button type="button" class="btn-icon panel-nav-btn" data-nav="-1" aria-label="${t('previousEpisode')}">‹</button>
+          <span class="panel-nav-indicator">${currentIndex + 1} ${t('of')} ${currentGroup.length} ${t('inPlace')}</span>
+          <button type="button" class="btn-icon panel-nav-btn" data-nav="1" aria-label="${t('nextEpisode')}">›</button>
         </div>`
           : ''
       }
@@ -38,15 +40,16 @@ export function createEpisodePanel({ onClose, onNavigate, onOpenKind }) {
       <div class="panel-actions">
         <a class="btn btn-primary" href="${escapeAttr(episode.instagramUrl)}" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><use href="#icon-instagram" /></svg>
-          Guarda il video su Instagram
+          ${t('watchVideo')}
         </a>
       </div>
+      <p><a class="kind-card-link" href="${import.meta.env.BASE_URL}${lang === 'en' ? 'en/' : ''}episodi/${encodeURIComponent(episode.id)}/">${t('fullArticle')}</a></p>
       ${matchedKinds
         .map(
           (kind) => `
         <p class="panel-kind-suggestion">
-          Vuoi approfondire la tipologia ${escapeHtml(kind.name.toLowerCase())}?
-          <button type="button" class="kind-card-link panel-kind-link" data-kind-id="${escapeAttr(kind.id)}">Ecco qui</button>
+          ${t('kindPrompt')} ${escapeHtml(kind.name.toLowerCase())}?
+          <button type="button" class="kind-card-link panel-kind-link" data-kind-id="${escapeAttr(kind.id)}">${t('here')}</button>
         </p>`
         )
         .join('')}
@@ -78,6 +81,7 @@ export function createEpisodePanel({ onClose, onNavigate, onOpenKind }) {
   }
 
   function open(group, startIndex = 0) {
+    clearTimeout(closeTimer);
     lastFocused = document.activeElement;
     currentGroup = group;
     currentIndex = startIndex;
@@ -104,7 +108,7 @@ export function createEpisodePanel({ onClose, onNavigate, onOpenKind }) {
       backdrop.hidden = true;
     };
     // aspetta la transizione CSS prima di nascondere del tutto
-    setTimeout(finishClose, 260);
+    closeTimer = setTimeout(finishClose, 260);
     if (restoreFocus && lastFocused instanceof HTMLElement) lastFocused.focus();
     onClose?.();
   }

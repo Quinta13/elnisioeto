@@ -1,9 +1,10 @@
 // Vista "Tipologie di nisioeti": griglia di anteprime (immagine + nome), ricerca
 // testuale che filtra la griglia, dettaglio completo in modale con navigazione.
 import { kindImageUrl } from '../kinds.js';
+import { t } from '../i18n.js';
 import { createKindsModal } from './kinds-modal.js';
 
-export function createKindsView({ onBack, onRetry }) {
+export function createKindsView({ onBack, onRetry, onChange }) {
   const grid = document.getElementById('kinds-grid');
   const emptyBox = document.getElementById('kinds-empty');
   const errorBox = document.getElementById('kinds-error');
@@ -13,7 +14,7 @@ export function createKindsView({ onBack, onRetry }) {
   const kindsCounterEls = document.querySelectorAll('.kinds-counter-number');
   const kindsCounterLabelEls = document.querySelectorAll('.kinds-counter-label');
 
-  const modal = createKindsModal();
+  const modal = createKindsModal({ onChange });
 
   let allKinds = [];
   let visibleKinds = [];
@@ -36,7 +37,7 @@ export function createKindsView({ onBack, onRetry }) {
   function setCount(n) {
     kindsCounterEls.forEach((el) => (el.textContent = n));
     kindsCounterLabelEls.forEach((el) => {
-      el.textContent = n === 1 ? 'tipologia' : 'tipologie';
+      el.textContent = t(n === 1 ? 'kindOne' : 'kindMany');
     });
   }
 
@@ -74,7 +75,7 @@ export function createKindsView({ onBack, onRetry }) {
     modal.open(allKinds, index);
   }
 
-  return { render, showError, openKindById, setCount };
+  return { render, showError, openKindById, setCount, close: modal.close };
 }
 
 function cardHtml(kind, index) {

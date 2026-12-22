@@ -1,10 +1,10 @@
-// Caricamento delle tipologie di nisioeti (generate da data/kinds.csv).
+// Caricamento delle tipologie di nisioeti (generate da data/kinds/it.csv).
 
-const DATA_URL = `${import.meta.env.BASE_URL}data/kinds.json`;
+const DATA_URL = `${(import.meta.env?.BASE_URL || "/")}data/kinds.json`;
 
 /** Scarica e valida le tipologie. Ritorna sempre un array (eventualmente vuoto). */
-export async function loadKinds() {
-  const res = await fetch(DATA_URL);
+export async function loadKinds(lang = 'it') {
+  const res = await fetch(lang === 'en' ? DATA_URL.replace('.json', '.en.json') : DATA_URL);
   if (!res.ok) throw new Error(`Impossibile caricare ${DATA_URL} (status ${res.status})`);
   const kinds = await res.json();
   if (!Array.isArray(kinds)) throw new Error('Formato dati inatteso: kinds.json non è un array');
@@ -12,7 +12,7 @@ export async function loadKinds() {
 }
 
 export function kindImageUrl(kind) {
-  return `${import.meta.env.BASE_URL}images/kinds/${kind.image}`;
+  return `${(import.meta.env?.BASE_URL || "/")}images/kinds/${kind.image}`;
 }
 
 function normalize(str = '') {

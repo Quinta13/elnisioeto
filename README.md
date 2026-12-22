@@ -18,7 +18,7 @@ file CSV.
 
 ## Come funzionano i dati
 
-Gli episodi vivono in [`data/episodes.csv`](data/episodes.csv). Uno script Node
+Gli episodi vivono in [`data/episodes/it.csv`](data/episodes/it.csv). Uno script Node
 ([`scripts/csv-to-json.js`](scripts/csv-to-json.js)) lo converte in `public/data/episodes.json`,
 che è il file effettivamente caricato dal sito. La conversione avviene automaticamente prima di
 `dev` e prima di `build` (vedi gli script `predev`/`prebuild` in `package.json`), quindi non serve
@@ -58,7 +58,7 @@ npm run preview   # per verificarla in locale
 
 ## Come aggiungere un nuovo nisioeto
 
-1. Apri [`data/episodes.csv`](data/episodes.csv) e aggiungi una nuova riga con le colonne:
+1. Apri [`data/episodes/it.csv`](data/episodes/it.csv) e aggiungi una nuova riga con le colonne:
 
    ```
    id,episode_number,nisioleto_name,episode_title,description,latitude,longitude,instagram_url,sestiere
@@ -82,7 +82,7 @@ npm run preview   # per verificarla in locale
 4. Fai commit e push su `main`:
 
    ```bash
-   git add data/episodes.csv
+   git add data/episodes/it.csv
    git commit -m "Aggiunge episodio 9: Calle del Forner"
    git push
    ```
@@ -97,10 +97,10 @@ calcolati automaticamente dai dati nel CSV.
 ## Come aggiungere una nuova tipologia di nisioeto
 
 La sezione "Tipologie di nisioeti" (calle, campo, fondamenta, ponte, rio, corte, sotoportego...) è
-generata da [`data/kinds.csv`](data/kinds.csv), sullo stesso principio degli episodi.
+generata da [`data/kinds/it.csv`](data/kinds/it.csv), sullo stesso principio degli episodi.
 
 1. Aggiungi l'immagine della tipologia in `public/images/kinds/` (es. `campo.png`).
-2. Apri `data/kinds.csv` e aggiungi una riga con le colonne:
+2. Apri `data/kinds/it.csv` e aggiungi una riga con le colonne:
 
    ```
    id,name,description,image,link
@@ -125,36 +125,19 @@ generata da [`data/kinds.csv`](data/kinds.csv), sullo stesso principio degli epi
 
 ## Pubblicazione su GitHub Pages
 
-1. Crea un repository su GitHub (es. `elnisioeto`) e fai push di questo progetto sul branch
-   `main`.
-2. Su GitHub vai in **Settings → Pages** e imposta **Source: GitHub Actions**.
-3. Ad ogni push su `main`, il workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
-   farà automaticamente: checkout → `npm ci` → `npm run build` (con il `base` di Vite impostato
-   dinamicamente sul nome del repository) → pubblicazione della cartella `dist/` su GitHub Pages.
-4. Il sito sarà raggiungibile su `https://TUO-USERNAME.github.io/NOME-REPO/`.
-
-Il `base` path di Vite **non è hardcoded**: viene passato dal workflow tramite la variabile
-d'ambiente `BASE_PATH`, calcolata dal nome del repository (`github.event.repository.name`). Questo
-significa che il sito funziona correttamente sia in locale (`base: '/'`) sia pubblicato su un
-sottopercorso, senza bisogno di modificare `vite.config.js` per ogni repo.
-
-### Dominio custom (opzionale, in futuro)
-
-Se in futuro vorrai un dominio personalizzato (es. `elnisioeto.it`):
-
-1. Crea un file `public/CNAME` contenente solo il dominio (es. `elnisioeto.it`).
-2. Configura sul tuo provider DNS un record `CNAME` verso `TUO-USERNAME.github.io` (o i record `A`
-   indicati nella [documentazione ufficiale di GitHub Pages](https://docs.github.com/pages/configuring-a-custom-domain-for-your-github-pages-site)).
-3. Imposta `BASE_PATH: /` nel workflow (il sito sarebbe servito dalla root del dominio custom, non
-   più da un sottopercorso).
+Il workflow `.github/workflows/deploy.yml` pubblica automaticamente `dist/` su GitHub Pages
+quando si esegue un push su `main` o viene avviato manualmente. Attualmente imposta
+`BASE_PATH: /` per il dominio `https://www.elnisioeto.it`. Un push su `main` pubblica il sito:
+verificare la build e ottenere l'approvazione prima di farlo. Per un dominio o sottopercorso
+diverso occorre aggiornare il base path e i riferimenti al dominio canonico.
 
 ## Struttura del progetto
 
 ```
 elnisioeto/
 ├── index.html                  markup della pagina (landing + vista mappa + tipologie)
-├── data/episodes.csv           dati sorgente: un episodio per riga
-├── data/kinds.csv              dati sorgente: una tipologia di nisioeto per riga
+├── data/episodes/it.csv           dati sorgente: un episodio per riga
+├── data/kinds/it.csv              dati sorgente: una tipologia di nisioeto per riga
 ├── scripts/csv-to-json.js      converte i CSV in JSON con validazione
 ├── public/
 │   ├── data/episodes.json      generato automaticamente, non modificare a mano
@@ -162,7 +145,7 @@ elnisioeto/
 │   ├── images/                 logo del progetto
 │   ├── images/kinds/           un'immagine per tipologia di nisioeto
 │   ├── favicon.svg
-│   ├── og-image.png            placeholder, sostituiscilo con un'immagine 1200×630
+│   ├── og-image.png            immagine 1200×630 per la condivisione
 │   ├── robots.txt
 │   └── sitemap.xml
 ├── src/
@@ -194,11 +177,23 @@ automaticamente.
 
 ## Note
 
-- L'immagine `public/og-image.png` è un placeholder (il logo del progetto): sostituiscila con
-  un'immagine 1200×630 dedicata quando ne avrai una.
-- Il `<link rel="canonical">` in [`index.html`](index.html) e `sitemap.xml` puntano già a
-   `https://quinta13.github.io/elnisioeto/`: aggiornali se cambi username, nome del repository o
-  dominio custom.
 - Nessuna dipendenza a pagamento, nessuna chiave API richiesta: le tile mappa arrivano dai server
   pubblici di OpenStreetMap (rispettane la [tile usage policy](https://operations.osmfoundation.org/policies/tiles/)
   se il traffico dovesse crescere molto).
+
+## Pagine statiche per i motori di ricerca
+
+Dopo la build, `scripts/static-pages.js` genera le pagine HTML di episodi, tipologie e
+sestieri sia in italiano sia in inglese (queste ultime sotto `/en/`), la sitemap e il
+robots.txt. Ogni pagina collega la versione nell'altra lingua e dispone di canonical e
+hreflang. I link precedenti con parametri continuano a funzionare. Per verificare l'output:
+
+```bash
+npm run build
+node scripts/test-static-pages.js
+node scripts/test-translations.js
+```
+
+Il dominio canonico è `https://www.elnisioeto.it`. Le traduzioni inglesi si inseriscono in
+`data/episodes/en.csv` e `data/kinds/en.csv`, usando lo stesso `id` italiano. Le celle vuote
+mantengono il testo italiano; coordinate, nomi, immagini e link sono letti dalla fonte italiana.

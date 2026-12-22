@@ -1,5 +1,6 @@
 // Mappa Leaflet: tile OSM, marker custom "targa nisioeto", cluster custom.
 import L from 'leaflet';
+import { t } from './i18n.js';
 import 'leaflet.markercluster';
 import { groupEpisodesByLocation } from './episodes.js';
 
@@ -24,14 +25,14 @@ export function createMap({ container, onMarkerClick, onResetView }) {
         container: barContainer,
         className: 'leaflet-control-zoom-in',
         html: '+',
-        title: 'Ingrandisci',
+        title: t('zoomIn'),
         onClick: () => mapInstance.zoomIn(),
       });
       createBarButton({
         container: barContainer,
         className: 'leaflet-control-zoom-reset',
         html: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#icon-compass" /></svg>',
-        title: 'Torna a vedere tutta Venezia',
+        title: t('resetMap'),
         onClick: () => {
           resetView();
           onResetView?.();
@@ -41,7 +42,7 @@ export function createMap({ container, onMarkerClick, onResetView }) {
         container: barContainer,
         className: 'leaflet-control-zoom-out',
         html: '&minus;',
-        title: 'Riduci',
+        title: t('zoomOut'),
         onClick: () => mapInstance.zoomOut(),
       });
 
@@ -70,13 +71,13 @@ export function createMap({ container, onMarkerClick, onResetView }) {
       attribution: osmAttribution,
       maxZoom: 19,
     }),
-    Colorata: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+    [t('colored')]: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
       attribution: esriAttribution,
       maxZoom: 19,
     }),
   };
 
-  baseLayers.Colorata.addTo(map);
+  baseLayers[t('colored')].addTo(map);
   L.control.layers(baseLayers, null, { position: 'topleft' }).addTo(map);
 
   const clusterGroup = L.markerClusterGroup({
