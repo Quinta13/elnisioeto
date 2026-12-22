@@ -125,7 +125,7 @@ btnKinds.addEventListener('click', () => showView('kinds'));
 btnRetry.addEventListener('click', () => init());
 
 async function showView(name) {
-  const title = name === 'landing' ? t('siteTitle') : `${t(name === 'map' ? 'episodes' : 'kinds')} | El Nisioeto`;
+  const title = name === 'landing' ? t('siteTitle') : `${t(name === 'map' ? 'episodes' : 'kinds')} | elnisioeto`;
   document.title = title;
   document.querySelector('meta[property="og:title"]').content = title;
   languagePicker.open = false;
@@ -214,7 +214,7 @@ function selectEpisode(episode, { zoom = false } = {}) {
 }
 
 function setEpisodeInUrl(episode) {
-  document.title = episode ? `${episode.nisioletoName} | El Nisioeto` : `${t('episodes')} | El Nisioeto`;
+  document.title = episode ? `${episode.nisioletoName} | elnisioeto` : `${t('episodes')} | elnisioeto`;
   document.querySelector('meta[property="og:title"]').content = document.title;
   const url = new URL(window.location.href);
   if (episode) url.searchParams.set('episode', episode.id);
