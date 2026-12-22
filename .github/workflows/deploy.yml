@@ -32,8 +32,7 @@ jobs:
 
       - name: Build
         env:
-          # Base path corretto per https://USERNAME.github.io/NOME-REPO/
-          BASE_PATH: /${{ github.event.repository.name }}/
+          BASE_PATH: /
         run: npm run build
 
       - name: Upload artifact per Pages
