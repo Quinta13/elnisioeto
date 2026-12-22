@@ -82,7 +82,7 @@ function cardHtml(kind, index) {
   return `
     <button type="button" class="kind-card" data-index="${index}">
       <span class="kind-card-media">
-        <img class="kind-card-image" src="${escapeAttr(kindImageUrl(kind))}" alt="" loading="lazy" />
+        <img decoding="async" class="kind-card-image" src="${escapeAttr(kindImageUrl(kind))}" alt="" loading="lazy" />
         <span class="nisioeto-sign kind-card-name">${escapeHtml(kind.name)}</span>
       </span>
     </button>

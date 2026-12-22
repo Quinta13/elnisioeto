@@ -1,7 +1,7 @@
 // Modale di dettaglio per una tipologia di nisioeto: immagine, descrizione, link,
 // navigabile con le frecce tra le tipologie visibili in griglia.
 import { kindImageUrl } from '../kinds.js';
-import { lang, t } from '../i18n.js';
+import { t } from '../i18n.js';
 
 export function createKindsModal({ onChange }) {
   const modal = document.getElementById('kinds-modal');
@@ -30,10 +30,9 @@ export function createKindsModal({ onChange }) {
         </div>`
           : ''
       }
-      <img class="kinds-modal-image" src="${escapeAttr(kindImageUrl(kind))}" alt="${escapeAttr(kind.name)}" />
+      <img decoding="async" class="kinds-modal-image" src="${escapeAttr(kindImageUrl(kind))}" alt="${escapeAttr(kind.name)}" />
       <h2 class="kinds-modal-title">${escapeHtml(kind.name)}</h2>
       <p class="kinds-modal-desc">${escapeHtml(kind.description)}</p>
-      <p><a class="kind-card-link" href="${import.meta.env.BASE_URL}${lang === 'en' ? 'en/' : ''}tipologie/${encodeURIComponent(kind.id)}/">${t('kindPage')}</a></p>
       <a class="kind-card-link" href="${escapeAttr(kind.link)}" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><use href="#icon-instagram" /></svg>
         ${t('watch')}

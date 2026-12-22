@@ -12,7 +12,7 @@ for (const lang of ['it', 'en']) {
   const root = `dist/${prefix}`;
   const home = read(`${root}index.html`);
   assert(home.includes(`hreflang="${lang}"`));
-  assert(home.includes(`href="/${prefix}episodi/"`));
+  assert(!home.includes(`href="/${prefix}episodi/"`));
   for (const [type, items] of [['episodi', episodes], ['tipologie', kinds]]) {
     for (const item of items) {
       const file = `${root}${type}/${item.id}/index.html`;

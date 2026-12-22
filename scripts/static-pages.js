@@ -71,9 +71,6 @@ for (const [key, value] of Object.entries(en)) {
   englishHome = englishHome.replace(new RegExp(`(<[^>]+data-i18n="${key}"[^>]*>)[^<]*(</[^>]+>)`), `$1${safe}$2`);
   if (key.startsWith('intro')) englishHome = englishHome.replace(new RegExp(`(<span data-i18n-html="${key}">)[\\s\\S]*?(</span>)`), () => `<span data-i18n-html="${key}">${value}</span>`);
 }
-const fallbackNav = lang => `<noscript><nav>${link(route(lang, 'episodi'), labels[lang].episodes)} · ${link(route(lang, 'tipologie'), labels[lang].kinds)} · ${link(route(lang, 'sestieri'), labels[lang].districts)}</nav></noscript>`;
-home = home.replace('</body>', `${fallbackNav('it')}</body>`);
-englishHome = englishHome.replace('</body>', `${fallbackNav('en')}</body>`);
 writeFileSync(homePath, home);
 mkdirSync('dist/en', { recursive:true });
 writeFileSync('dist/en/index.html', englishHome);

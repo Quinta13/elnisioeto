@@ -2,7 +2,7 @@
 // Stessa markup, è il CSS a decidere la posizione in base al viewport.
 import { episodeBadgeLabel } from '../episodes.js';
 import { matchKindsInName } from '../kinds.js';
-import { lang, t } from '../i18n.js';
+import { t } from '../i18n.js';
 
 export function createEpisodePanel({ onClose, onNavigate, onOpenKind }) {
   const panel = document.getElementById('episode-panel');
@@ -43,7 +43,6 @@ export function createEpisodePanel({ onClose, onNavigate, onOpenKind }) {
           ${t('watchVideo')}
         </a>
       </div>
-      <p><a class="kind-card-link" href="${import.meta.env.BASE_URL}${lang === 'en' ? 'en/' : ''}episodi/${encodeURIComponent(episode.id)}/">${t('fullArticle')}</a></p>
       ${matchedKinds
         .map(
           (kind) => `

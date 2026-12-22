@@ -99,7 +99,7 @@ calcolati automaticamente dai dati nel CSV.
 La sezione "Tipologie di nisioeti" (calle, campo, fondamenta, ponte, rio, corte, sotoportego...) è
 generata da [`data/kinds/it.csv`](data/kinds/it.csv), sullo stesso principio degli episodi.
 
-1. Aggiungi l'immagine della tipologia in `public/images/kinds/` (es. `campo.png`).
+1. Aggiungi l'immagine della tipologia in `public/images/kinds/` (es. `campo.webp`). Per mantenere veloce la galleria, usa preferibilmente WebP e una dimensione massima di circa 960 × 960 pixel. I PNG originali delle immagini esistenti sono conservati nella stessa cartella.
 2. Apri `data/kinds/it.csv` e aggiungi una riga con le colonne:
 
    ```
@@ -109,10 +109,10 @@ generata da [`data/kinds/it.csv`](data/kinds/it.csv), sullo stesso principio deg
    Esempio:
 
    ```csv
-   campo,Campo,I campi sono le piazze di Venezia,campo.png,https://www.instagram.com/p/XXXXX/
+   campo,Campo,I campi sono le piazze di Venezia,campo.webp,https://www.instagram.com/p/XXXXX/
    ```
 
-   `image` è solo il nome del file dentro `public/images/kinds/`, non il percorso completo.
+   `image` è solo il nome del file dentro `public/images/kinds/`, non il percorso completo. Per sostituire un’immagine, aggiorna il file indicato in questa colonna o cambia il nome nella colonna stessa.
 
    `name` va scelto con cura: quando compare come parola intera (senza contare accenti/maiuscole)
    nel nome di un nisioeto, la scheda dell'episodio mostra automaticamente un suggerimento
